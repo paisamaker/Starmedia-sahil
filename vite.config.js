@@ -115,6 +115,10 @@ export default defineConfig(({ mode }) => {
     target: 'es2020',
     cssCodeSplit: true,
     rollupOptions: {
+      input: {
+        main: path.resolve(root, 'index.html'),
+        booking: path.resolve(root, 'booking/index.html'),
+      },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {

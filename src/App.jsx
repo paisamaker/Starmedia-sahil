@@ -23,11 +23,25 @@ const CreatorModal = lazy(() => import('./components/CreatorModal'));
 const CaseStudyModal = lazy(() => import('./components/CaseStudyModal'));
 const CreatorProfileViewerModal = lazy(() => import('./components/CreatorProfileViewerModal'));
 
+const BookingPage = lazy(() => import('./pages/BookingPage'));
+
 function SectionFallback() {
   return <div className="min-h-[40vh]" aria-hidden="true" />;
 }
 
 export default function App() {
+  const isBookingRoute =
+    typeof window !== 'undefined' &&
+    window.location.pathname.replace(/\/+$/, '') === '/booking';
+
+  if (isBookingRoute) {
+    return (
+      <Suspense fallback={<SectionFallback />}>
+        <BookingPage />
+      </Suspense>
+    );
+  }
+
   return (
     <ThemeProvider>
       <HomePage />
